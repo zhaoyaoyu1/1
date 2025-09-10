@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API功能测试 - 智数未来</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .test-result { margin-top: 10px; padding: 10px; border-radius: 5px; }
+        .test-success { background-color: #d1edff; border: 1px solid #0066cc; }
+        .test-error { background-color: #ffe6e6; border: 1px solid #cc0000; }
+        .test-waiting { background-color: #fff3cd; border: 1px solid #ffc107; }
+        pre { max-height: 300px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center text-primary mb-4">智数未来数学培训网站 - API功能测试</h1>
+                
+                <div class="alert alert-info">
+                    <strong>测试说明：</strong>点击各个测试按钮，验证API接口是否正常工作。
+                </div>
+                
+                <!-- 基础测试 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>基础功能测试</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <button class="btn btn-primary" onclick="testHealthCheck()">测试健康检查</button>
+                                <div id="health-result" class="test-result" style="display:none;"></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <button class="btn btn-primary" onclick="testStudentsList()">测试学员列表</button>
+                                <div id="students-result" class="test-result" style="display:none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 统计数据测试 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>统计数据测试</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <button class="btn btn-success" onclick="testStatistics()">测试统计数据</button>
+                                <div id="statistics-result" class="test-result" style="display:none;"></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <button class="btn btn-success" onclick="testPerformanceData()">测试成绩数据</button>
+                                <div id="performance-result" class="test-result" style="display:none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 报名功能测试 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>报名功能测试</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <button class="btn btn-warning" onclick="testSignup()">测试报名提交</button>
+                                <div id="signup-result" class="test-result" style="display:none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 综合测试 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>综合测试</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-danger btn-lg" onclick="runAllTests()">运行所有测试</button>
+                        <div id="all-tests-result" class="test-result mt-3" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000/api';
+        
+        // 显示测试结果
+        function showResult(elementId, success, data, error = null) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            
+            if (success) {
+                element.className = 'test-result test-success';
+                element.innerHTML = `
+                    <strong>✅ 测试成功</strong>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } else {
+                element.className = 'test-result test-error';
+                element.innerHTML = `
+                    <strong>❌ 测试失败</strong>
+                    <p>${error}</p>
+                `;
+            }
+        }
+        
+        // 显示等待状态
+        function showWaiting(elementId, message = '测试中...') {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = 'test-result test-waiting';
+            element.innerHTML = `<strong>⏳ ${message}</strong>`;
+        }
+        
+        // 测试健康检查
+        async function testHealthCheck() {
+            showWaiting('health-result', '检查服务器健康状态...');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('health-result', true, data);
+                } else {
+                    showResult('health-result', false, data, '健康检查失败');
+                }
+            } catch (error) {
+                showResult('health-result', false, null, `网络错误: ${error.message}`);
+            }
+        }
+        
+        // 测试学员列表
+        async function testStudentsList() {
+            showWaiting('students-result', '获取学员列表...');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/students?limit=5`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('students-result', true, data);
+                } else {
+                    showResult('students-result', false, data, '获取学员列表失败');
+                }
+            } catch (error) {
+                showResult('students-result', false, null, `网络错误: ${error.message}`);
+            }
+        }
+        
+        // 测试统计数据
+        async function testStatistics() {
+            showWaiting('statistics-result', '获取统计数据...');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/statistics`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('statistics-result', true, data);
+                } else {
+                    showResult('statistics-result', false, data, '获取统计数据失败');
+                }
+            } catch (error) {
+                showResult('statistics-result', false, null, `网络错误: ${error.message}`);
+            }
+        }
+        
+        // 测试成绩数据
+        async function testPerformanceData() {
+            showWaiting('performance-result', '获取成绩数据...');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/statistics/performance`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('performance-result', true, data);
+                } else {
+                    showResult('performance-result', false, data, '获取成绩数据失败');
+                }
+            } catch (error) {
+                showResult('performance-result', false, null, `网络错误: ${error.message}`);
+            }
+        }
+        
+        // 测试报名提交
+        async function testSignup() {
+            showWaiting('signup-result', '提交测试报名...');
+            
+            const testData = {
+                name: '测试学员' + Date.now(),
+                phone: '13800138000',
+                grade: '高一',
+                currentScore: 85,
+                targetScore: 120,
+                parentName: '测试家长',
+                learningGoals: ['基础薄弱需要巩固', '成绩中等想要提升'],
+                preferredTime: 'weekend',
+                remarks: 'API功能测试数据'
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('signup-result', true, data);
+                } else {
+                    showResult('signup-result', false, data, '报名提交失败');
+                }
+            } catch (error) {
+                showResult('signup-result', false, null, `网络错误: ${error.message}`);
+            }
+        }
+        
+        // 运行所有测试
+        async function runAllTests() {
+            const allTestsElement = document.getElementById('all-tests-result');
+            allTestsElement.style.display = 'block';
+            allTestsElement.className = 'test-result test-waiting';
+            allTestsElement.innerHTML = '<strong>⏳ 正在运行所有测试...</strong>';
+            
+            const tests = [
+                { name: '健康检查', func: testHealthCheck },
+                { name: '学员列表', func: testStudentsList },
+                { name: '统计数据', func: testStatistics },
+                { name: '成绩数据', func: testPerformanceData },
+                { name: '报名提交', func: testSignup }
+            ];
+            
+            let results = [];
+            
+            for (const test of tests) {
+                try {
+                    await test.func();
+                    results.push(`✅ ${test.name}: 通过`);
+                } catch (error) {
+                    results.push(`❌ ${test.name}: 失败 - ${error.message}`);
+                }
+                
+                // 等待1秒避免请求过快
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            
+            allTestsElement.className = 'test-result test-success';
+            allTestsElement.innerHTML = `
+                <strong>🎉 所有测试完成</strong>
+                <pre>${results.join('\n')}</pre>
+            `;
+        }
+        
+        // 页面加载完成后自动运行健康检查
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                testHealthCheck();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

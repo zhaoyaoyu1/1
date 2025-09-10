@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线报名 - 智数未来</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="bi bi-calculator-fill me-2"></i>智数未来
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="students.html">学员展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="results.html">成绩展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary text-white px-3 ms-2 active" href="signup.html">在线报名</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="page-header bg-gradient-primary text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-3">开启数学提分之旅</h1>
+                    <p class="lead mb-4">填写报名信息，我们将为您量身定制专属的学习计划</p>
+                    <div class="signup-benefits">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <span>免费试听课程</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <span>个性化学习方案</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <span>专业教师指导</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="signup-stats bg-white text-dark p-4 rounded-3 shadow">
+                        <h6 class="fw-bold mb-3">已报名学员</h6>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <h4 class="text-primary mb-1">30+</h4>
+                                <small class="text-muted">总学员</small>
+                            </div>
+                            <div class="col-4">
+                                <h4 class="text-success mb-1">40+</h4>
+                                <small class="text-muted">平均提分</small>
+                            </div>
+                            <div class="col-4">
+                                <h4 class="text-warning mb-1">95%</h4>
+                                <small class="text-muted">满意度</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 报名表单 -->
+    <section class="signup-form-section py-5">
+        <div class="container">
+            <div class="row">
+                <!-- 表单主体 -->
+                <div class="col-lg-8">
+                    <div class="form-container bg-white rounded-3 shadow-sm p-4 p-lg-5">
+                        <div class="form-header mb-4">
+                            <h3 class="fw-bold mb-2">
+                                <i class="bi bi-person-plus text-primary me-2"></i>学员报名信息
+                            </h3>
+                            <p class="text-muted">请认真填写以下信息，我们将根据您的情况制定最适合的学习计划</p>
+                        </div>
+
+                        <form id="signupForm" novalidate>
+                            <!-- 学员基本信息 -->
+                            <div class="form-section mb-4">
+                                <h5 class="section-title mb-3">
+                                    <i class="bi bi-person text-primary me-2"></i>基本信息
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="studentName" class="form-label">学员姓名 <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="studentName" name="studentName" required>
+                                        <div class="invalid-feedback">请输入学员姓名</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="gender" class="form-label">性别 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="gender" name="gender" required>
+                                            <option value="">请选择</option>
+                                            <option value="male">男</option>
+                                            <option value="female">女</option>
+                                        </select>
+                                        <div class="invalid-feedback">请选择性别</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="age" class="form-label">年龄 <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" id="age" name="age" min="10" max="20" required>
+                                        <div class="invalid-feedback">请输入正确的年龄（10-20岁）</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">联系电话 <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="phone" name="phone" pattern="^1[3-9]\d{9}$" required>
+                                        <div class="invalid-feedback">请输入正确的手机号码</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 学习情况 -->
+                            <div class="form-section mb-4">
+                                <h5 class="section-title mb-3">
+                                    <i class="bi bi-book text-success me-2"></i>学习情况
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="grade" class="form-label">年级 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="grade" name="grade" required>
+                                            <option value="">请选择</option>
+                                            <option value="grade7">初一</option>
+                                            <option value="grade8">初二</option>
+                                            <option value="grade9">初三</option>
+                                            <option value="grade10">高一</option>
+                                            <option value="grade11">高二</option>
+                                            <option value="grade12">高三</option>
+                                        </select>
+                                        <div class="invalid-feedback">请选择年级</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="school" class="form-label">所在学校</label>
+                                        <input type="text" class="form-control" id="school" name="school">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="currentScore" class="form-label">当前数学成绩 <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" id="currentScore" name="currentScore" min="0" max="150" required>
+                                        <div class="form-text">请填写最近一次考试的数学成绩</div>
+                                        <div class="invalid-feedback">请输入正确的成绩（0-150分）</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="targetScore" class="form-label">目标分数 <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" id="targetScore" name="targetScore" min="0" max="150" required>
+                                        <div class="form-text">您期望达到的数学成绩</div>
+                                        <div class="invalid-feedback">请输入目标分数</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 学习需求 -->
+                            <div class="form-section mb-4">
+                                <h5 class="section-title mb-3">
+                                    <i class="bi bi-target text-warning me-2"></i>学习需求
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label">薄弱知识点 <span class="text-danger">*</span></label>
+                                        <div class="weakness-options">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" value="algebra" id="weakness1" name="weakness">
+                                                        <label class="form-check-label" for="weakness1">代数运算</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" value="geometry" id="weakness2" name="weakness">
+                                                        <label class="form-check-label" for="weakness2">几何图形</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" value="function" id="weakness3" name="weakness">
+                                                        <label class="form-check-label" for="weakness3">函数概念</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" value="statistics" id="weakness4" name="weakness">
+                                                        <label class="form-check-label" for="weakness4">统计概率</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" value="trigonometry" id="weakness5" name="weakness">
+                                                        <label class="form-check-label" for="weakness5">三角函数</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" value="sequence" id="weakness6" name="weakness">
+                                                        <label class="form-check-label" for="weakness6">数列</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="invalid-feedback weakness-error">请至少选择一个薄弱知识点</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="learningTime" class="form-label">期望学习时长 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="learningTime" name="learningTime" required>
+                                            <option value="">请选择</option>
+                                            <option value="1-month">1个月</option>
+                                            <option value="2-months">2个月</option>
+                                            <option value="3-months">3个月</option>
+                                            <option value="6-months">6个月</option>
+                                            <option value="1-year">1年</option>
+                                        </select>
+                                        <div class="invalid-feedback">请选择期望学习时长</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="preferredTime" class="form-label">偏好上课时间 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="preferredTime" name="preferredTime" required>
+                                            <option value="">请选择</option>
+                                            <option value="weekday-morning">工作日上午</option>
+                                            <option value="weekday-afternoon">工作日下午</option>
+                                            <option value="weekday-evening">工作日晚上</option>
+                                            <option value="weekend-morning">周末上午</option>
+                                            <option value="weekend-afternoon">周末下午</option>
+                                            <option value="weekend-evening">周末晚上</option>
+                                        </select>
+                                        <div class="invalid-feedback">请选择偏好的上课时间</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 附加信息 -->
+                            <div class="form-section mb-4">
+                                <h5 class="section-title mb-3">
+                                    <i class="bi bi-chat-dots text-info me-2"></i>附加信息
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="parentName" class="form-label">家长姓名</label>
+                                        <input type="text" class="form-control" id="parentName" name="parentName">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="additionalInfo" class="form-label">其他说明</label>
+                                        <textarea class="form-control" id="additionalInfo" name="additionalInfo" rows="4" placeholder="请描述学员的学习特点、期望或其他需要我们了解的情况..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 服务协议 -->
+                            <div class="form-section mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreement" name="agreement" required>
+                                    <label class="form-check-label" for="agreement">
+                                        我已阅读并同意 <a href="#" class="text-primary">《智数未来服务协议》</a> 和 <a href="#" class="text-primary">《隐私政策》</a> <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="invalid-feedback">请勾选同意服务协议</div>
+                                </div>
+                            </div>
+
+                            <!-- 提交按钮 -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-send me-2"></i>提交报名申请
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>重置表单
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 侧边栏 -->
+                <div class="col-lg-4">
+                    <!-- 联系方式 -->
+                    <div class="contact-card bg-white rounded-3 shadow-sm p-4 mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-telephone text-primary me-2"></i>联系我们
+                        </h5>
+                        <div class="contact-item mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="contact-icon bg-primary text-white me-3">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">咨询热线</div>
+                                    <small class="text-muted">400-123-4567</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-item mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="contact-icon bg-success text-white me-3">
+                                    <i class="bi bi-wechat"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">微信咨询</div>
+                                    <small class="text-muted">zhishuweilai2024</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-item mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="contact-icon bg-info text-white me-3">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">邮箱咨询</div>
+                                    <small class="text-muted">info@zhishuweilai.com</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-hours bg-light p-3 rounded">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-clock text-warning me-2"></i>服务时间
+                            </h6>
+                            <small class="text-muted">
+                                周一至周五：8:00-20:00<br>
+                                周六至周日：9:00-18:00
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- 报名优势 -->
+                    <div class="advantages-card bg-light rounded-3 p-4 mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-star text-warning me-2"></i>报名优势
+                        </h5>
+                        <div class="advantage-item mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>免费学前测评</small>
+                        </div>
+                        <div class="advantage-item mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>个性化学习计划</small>
+                        </div>
+                        <div class="advantage-item mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>一对一专属辅导</small>
+                        </div>
+                        <div class="advantage-item mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>定期学习反馈</small>
+                        </div>
+                        <div class="advantage-item mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>家长随时沟通</small>
+                        </div>
+                        <div class="advantage-item">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>满意度保证</small>
+                        </div>
+                    </div>
+
+                    <!-- 成功案例预览 -->
+                    <div class="success-preview bg-white rounded-3 shadow-sm p-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-trophy text-warning me-2"></i>成功案例
+                        </h5>
+                        <div class="case-item mb-3 pb-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold">张同学</span>
+                                <span class="badge bg-success">+43分</span>
+                            </div>
+                            <small class="text-muted">65分 → 108分，3个月</small>
+                        </div>
+                        <div class="case-item mb-3 pb-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold">李同学</span>
+                                <span class="badge bg-success">+43分</span>
+                            </div>
+                            <small class="text-muted">72分 → 115分，4个月</small>
+                        </div>
+                        <div class="case-item">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold">王同学</span>
+                                <span class="badge bg-success">+40分</span>
+                            </div>
+                            <small class="text-muted">58分 → 98分，5个月</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功提示模态框 -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>报名成功！
+                    </h5>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="bi bi-check-circle display-1 text-success mb-3"></i>
+                    <h4 class="fw-bold mb-3">恭喜您，报名申请提交成功！</h4>
+                    <p class="text-muted mb-4">我们将在24小时内联系您，安排免费试听课程。请保持电话畅通。</p>
+                    <div class="next-steps bg-light p-3 rounded mb-3">
+                        <h6 class="fw-bold mb-2">接下来我们会：</h6>
+                        <div class="step-item mb-1">
+                            <i class="bi bi-1-circle text-primary me-2"></i>
+                            <small>电话确认报名信息</small>
+                        </div>
+                        <div class="step-item mb-1">
+                            <i class="bi bi-2-circle text-primary me-2"></i>
+                            <small>安排免费学前测评</small>
+                        </div>
+                        <div class="step-item">
+                            <i class="bi bi-3-circle text-primary me-2"></i>
+                            <small>制定个性化学习计划</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">我知道了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="fw-bold mb-3">
+                        <i class="bi bi-calculator-fill me-2"></i>智数未来
+                    </h6>
+                    <p class="mb-2">精准教学，数学未来</p>
+                    <p class="text-muted small">专业数学培训，助力学生成长</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3">快速导航</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">首页</a></li>
+                        <li><a href="students.html" class="text-white-50 text-decoration-none">学员展示</a></li>
+                        <li><a href="results.html" class="text-white-50 text-decoration-none">成绩展示</a></li>
+                        <li><a href="signup.html" class="text-white-50 text-decoration-none">在线报名</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3">联系我们</h6>
+                    <p class="text-white-50 small">
+                        <i class="bi bi-telephone me-2"></i>400-123-4567<br>
+                        <i class="bi bi-envelope me-2"></i>info@zhishuweilai.com
+                    </p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <small class="text-muted">&copy; 2024 智数未来. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config-demo.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/signup.js"></script>
+</body>
+</html>
